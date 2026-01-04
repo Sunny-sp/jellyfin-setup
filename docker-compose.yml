@@ -1,0 +1,25 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    user: 1000:1000
+    group_add:
+      - '992'
+    network_mode: host
+    environment:
+      - JELLYFIN_PublishedServerUrl=http://192.168.1.11
+      - TZ=Asia/Kolkata
+      - LIBVA_DRIVER_NAME=radeonsi
+      - VAAPI_DEVICE=/dev/dri/renderD128
+    volumes:
+      - /home/sunny/jellyfin/config:/config
+      - /home/sunny/jellyfin/cache:/cache
+      - /mnt/my-storage/sunny/jellyfin/media:/media
+    ports:
+      - 8096:8096
+      - 8920:8920
+      - 7359:7359/udp
+      - 1900:1900/udp
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    restart: unless-stopped
